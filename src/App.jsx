@@ -4,6 +4,7 @@ import DashBoard from "./layouts/dashboard";
 import ErrorBoundary from "./components/ErrorBoundary";
 import AddNewTripPage from "./components/addNewTrip";
 import AddNewMuseumPage from "./components/addNewMuseum";
+import AddNewArtifactPage from "./components/addNewArtifact";
 
 function App() {
     return (
@@ -14,6 +15,10 @@ function App() {
                         <Route path="/" element={<AddNewTripPage />} />
                         <Route path="/museums" element={<AddNewMuseumPage />} />
                         <Route path="/dashboard" element={<DashBoard />} />
+                        <Route
+                            path="/artifacts"
+                            element={<AddNewArtifactPage />}
+                        />
                     </Routes>
                 </BrowserRouter>
             </ErrorBoundary>
