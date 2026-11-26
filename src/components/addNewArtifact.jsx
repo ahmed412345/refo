@@ -741,16 +741,17 @@ const AddNewArtifactPage = () => {
 
                     {/* 2. الموقع الحالي (المتحف) والمواصفات الفنية */}
                     <div className="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-gray-100 space-y-6">
-                        
+                        <div className="flex items-center gap-2 border-b border-gray-100 pb-4">
+                            <Ruler className="text-accent" size={22} />
+                            <h2 className="text-xl font-bold text-gray-800">
+                                2. الموقع والأبعاد والنموذج ثلاثي الأبعاد
+                            </h2>
+                        </div>
                         <CurrentLocationField
                             formData={formData}
                             setFormData={setFormData}
                         />
 
-                        <div className="p-4 rounded-2xl border-2 border-dashed border-accent/30 bg-accent/5 text-center text-sm text-accent font-bold">
-                            [ هنا هيتم تركيب Component القائمة المنسدلة للمتاحف
-                            - currentLocation ]
-                        </div>
 
                         {/* الأبعاد (Dimensions) */}
                         <div className="bg-gray-50/60 p-4 rounded-2xl border border-gray-200/60 space-y-3">
