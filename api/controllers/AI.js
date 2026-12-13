@@ -18,18 +18,18 @@ export const chatWithAi = async (req, res) => {
     // --- 1. تحسين الاستعلام للبحث (الذكاء في جلب المصادر) ---
     // بنطلب من لاما بسرعة يدينا كلمات مفتاحية بس عشان المونجو تفهمها صح
     const searchTermsResponse = await groq.chat.completions.create({
-      messages: [
-        {
-          role: "system",
-          content:
-            "استخرج أهم 3 كلمات مفتاحية للبحث الأكاديمي من الجملة التالية فقط وبدون أي مقدمات.",
-        },
-        {
-          role: "user",
-          content: userQuery,
-        },
-      ],
-      model: "llama-3.1-8b-instant", // موديل سريع جداً للتحضير
+        messages: [
+            {
+                role: "system",
+                content:
+                    "استخرج أهم 3 كلمات مفتاحية للبحث الأكاديمي من الجملة التالية فقط وبدون أي مقدمات.",
+            },
+            {
+                role: "user",
+                content: userQuery,
+            },
+        ],
+        model: "openai/gpt-oss-120b", // موديل سريع جداً للتحضير
     });
     const optimizedTerms =
       searchTermsResponse.choices[0]?.message?.content || userQuery;
